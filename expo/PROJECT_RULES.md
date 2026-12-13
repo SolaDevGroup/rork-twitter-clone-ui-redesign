@@ -2,6 +2,32 @@
 
 This document contains strict rules and best practices for this React Native Expo project.
 
+## 🍎 iOS 26-27 Design System (2026-12)
+
+The app follows an iOS 26-27 native look:
+
+### Core Tokens (`constants/design.ts`, `constants/colors.ts`)
+- **Canvas**: `#121212` (dark background) · **Surface**: `#262626` · **Accent**: `#EE1045`
+- **Font**: Poppins family, bundled in `assets/fonts/` and loaded in `app/_layout.tsx`.
+  Always use `fonts.regular / medium / semiBold / bold / italic` from `constants/fonts.ts`.
+- **Grid**: 2pt — every spacing value is even (2, 4, 6, 8, 12, 16, 24, 32).
+- **Buttons**: fully rounded (1000px). **Toggle tabs**: fully rounded capsules — use `components/CapsuleTabs.tsx`.
+- **Sheets**: 32px top corners, grabber handle, spring presentation — use `components/Sheet.tsx`.
+
+### Reusable iOS-native Components
+- `components/GlassView.tsx` — glass (liquid) surface: expo-blur on native, CSS `backdrop-filter: blur(16px)` on web. Use for any background with opacity (the blur rule below).
+- `components/GlassHeader.tsx` — scroll-edge glass screen header with 48px fully rounded back button.
+- `components/Sheet.tsx` — iOS 26-27 bottom sheet with blurred backdrop, spring animation, haptics.
+- `components/CapsuleTabs.tsx` — fully rounded segmented toggle with springing pill indicator.
+- `components/Button.tsx` — fully rounded, spring press scale, haptic on tap.
+
+### Haptics (`utils/haptics.ts`)
+- Always trigger `haptics.light()` on tab/nav presses and sheet open/close, `haptics.medium()` on standard buttons and toggle changes, `haptics.heavy()` on destructive actions, `haptics.success/warning/error()` for outcomes.
+- No-ops automatically on web.
+
+### Post Cards
+- Inside padding **12px on all sides** (left/right and top/bottom) via `spacing.lg`.
+
 ## 🎨 Color System
 
 ### Theme Colors

@@ -1,35 +1,35 @@
 export const colors = {
-  // Single accent color
-  primary: '#78706B',
-  primaryDark: '#5A534F',
-  primaryLight: '#8F8782',
-  
+  // Single accent color (iOS 26-27 system)
+  primary: '#EE1045',
+  primaryDark: '#C60D39',
+  primaryLight: '#F6406C',
+
   // Dark mode colors
   dark: {
-    background: '#000000',
-    surface: '#1A1A1A',
+    background: '#121212',
+    surface: '#262626',
     text: '#FFFFFF',
     textSecondary: '#8B8B8B',
     border: 'rgba(255, 255, 255, 0.12)',
     inputBackground: 'rgba(255, 255, 255, 0.04)',
   },
-  
+
   // Light mode colors
   light: {
     background: '#FFFFFF',
-    surface: '#F8F8F8',
-    text: '#000000',
+    surface: '#F2F2F7',
+    text: '#121212',
     textSecondary: '#666666',
     border: 'rgba(0, 0, 0, 0.12)',
     inputBackground: 'rgba(0, 0, 0, 0.04)',
   },
-  
+
   // Semantic colors
   success: '#22C55E',
-  error: '#EF4444',
+  error: '#EE1045',
   warning: '#F59E0B',
   info: '#3B82F6',
-  
+
   // Legacy colors for compatibility
   black: '#000000',
   white: '#FFFFFF',
@@ -37,7 +37,7 @@ export const colors = {
   mediumGray: '#8B8B8B',
   lightGray: '#B3B3B3',
   border: 'rgba(255, 255, 255, 0.12)',
-  verified: '#78706B',
-  background: '#000000',
+  verified: '#EE1045',
+  background: '#121212',
   modalBackground: 'rgba(0, 0, 0, 0.5)',
 };

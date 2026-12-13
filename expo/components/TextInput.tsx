@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import { useTheme } from '@/contexts/ThemeContext';
 import { LucideIcon } from 'lucide-react-native';
+import { fonts } from '@/constants/fonts';
 
 type TextInputProps = RNTextInputProps & {
   label?: string;
@@ -32,7 +33,7 @@ export function TextInput({
     },
     label: {
       fontSize: 14,
-      fontWeight: '600' as const,
+      fontFamily: fonts.semiBold,
       color: colors.text,
       marginBottom: 8,
     },
@@ -52,15 +53,18 @@ export function TextInput({
     input: {
       flex: 1,
       fontSize: 16,
+      fontFamily: fonts.regular,
       color: colors.text,
     },
     hint: {
       fontSize: 12,
+      fontFamily: fonts.regular,
       color: colors.textSecondary,
       marginTop: 6,
     },
     error: {
       fontSize: 12,
+      fontFamily: fonts.regular,
       color: '#FF3B30',
       marginTop: 6,
     },

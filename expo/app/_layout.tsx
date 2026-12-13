@@ -6,6 +6,7 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { StyleSheet, LogBox, Platform } from "react-native";
+import { useFonts } from 'expo-font';
 
 // Ignore specific warnings - especially reanimated issues on web
 if (Platform.OS === 'web') {
@@ -126,6 +127,17 @@ const styles = StyleSheet.create({
 });
 
 export default function RootLayout() {
+  // Poppins family — the project's type system (assets/fonts).
+  const [fontsLoaded] = useFonts({
+    'Poppins': require('../assets/fonts/Poppins-Regular.ttf'),
+    'Poppins-Italic': require('../assets/fonts/Poppins-Italic.ttf'),
+    'Poppins-Medium': require('../assets/fonts/Poppins-Medium.ttf'),
+    'Poppins-MediumItalic': require('../assets/fonts/Poppins-MediumItalic.ttf'),
+    'Poppins-SemiBold': require('../assets/fonts/Poppins-SemiBold.ttf'),
+    'Poppins-SemiBoldItalic': require('../assets/fonts/Poppins-SemiBoldItalic.ttf'),
+    'Poppins-Bold': require('../assets/fonts/Poppins-Bold.ttf'),
+  });
+
   useEffect(() => {
     const prepare = async () => {
       try {
@@ -137,8 +149,10 @@ export default function RootLayout() {
       }
     };
 
-    prepare();
-  }, []);
+    if (fontsLoaded) {
+      prepare();
+    }
+  }, [fontsLoaded]);
 
   return (
     <QueryClientProvider client={queryClient}>

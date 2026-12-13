@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { View, TextInput, StyleSheet, Animated } from 'react-native';
 import { Search } from 'lucide-react-native';
 import { useTheme } from '@/contexts/ThemeContext';
+import { fonts } from '@/constants/fonts';
 
 interface AnimatedSearchBarProps {
   value: string;
@@ -59,6 +60,7 @@ export default function AnimatedSearchBar({
       flex: 1,
       marginLeft: 8,
       fontSize: 16,
+      fontFamily: fonts.regular,
       color: colors.text,
     },
     placeholderContainer: {

@@ -1,11 +1,20 @@
-import React from 'react';
-import { View, TouchableOpacity, StyleSheet, Platform, Image } from 'react-native';
-import { BlurView } from 'expo-blur';
+import React, { useRef } from 'react';
+import { View, TouchableOpacity, StyleSheet, Platform, Image, Animated, Pressable } from 'react-native';
 import { Home, Heart, Plus, Tv } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@/contexts/ThemeContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { useRouter, usePathname } from 'expo-router';
+import { GlassView } from '@/components/GlassView';
+import { haptics } from '@/utils/haptics';
+import { design, isNative } from '@/constants/design';
+import { SCREEN_HORIZONTAL_PADDING } from '@/constants/layout';
+
+/**
+ * iOS 26-27 floating glass nav bar: an inset liquid capsule that hovers
+ * above content, with the active tab in a solid circular highlight and
+ * spring scale feedback plus haptics on every press.
+ */
 export default function BottomNavBar({ state, descriptors, navigation }: any) {
   const insets = useSafeAreaInsets();
   const { colors, primary, isDark } = useTheme();
@@ -16,31 +25,38 @@ export default function BottomNavBar({ state, descriptors, navigation }: any) {
   const currentRoute = state.routes[state.index];
   const shouldHideTabBar = currentRoute.name === '(shorts)';
 
+  const scale = useRef(new Animated.Value(1)).current;
+  const pressIn = () =>
+    Animated.spring(scale, { toValue: 0.9, ...design.motion.spring.press, useNativeDriver: true }).start();
+  const pressOut = () =>
+    Animated.spring(scale, { toValue: 1, ...design.motion.spring.press, useNativeDriver: true }).start();
+
   if (shouldHideTabBar) {
     return null;
   }
 
   const getIcon = (routeName: string, isFocused: boolean) => {
-    const color = isFocused ? primary : colors.textSecondary;
     const size = 24;
+    // Active tab: inverted icon on the solid circular highlight.
+    const color = isFocused ? colors.background : colors.textSecondary;
 
     switch (routeName) {
       case '(home)':
-        return <Home size={size} color={color} />;
+        return <Home size={size} color={color} fill={isFocused ? color : 'none'} />;
       case '(matching)':
         return <Heart size={size} color={color} fill={isFocused ? color : 'none'} />;
       case '(shows)':
-        return <Tv size={size} color={color} />;
+        return <Tv size={size} color={color} fill={isFocused ? color : 'none'} />;
       case '(profile)':
         return (
           <Image
-            source={{ uri: user?.avatar || 'https://ui-avatars.com/api/?name=User&background=78706B&color=fff&size=200' }}
+            source={{ uri: user?.avatar || 'https://ui-avatars.com/api/?name=User&background=EE1045&color=fff&size=200' }}
             style={{
               width: 28,
               height: 28,
               borderRadius: 14,
               borderWidth: isFocused ? 2 : 0,
-              borderColor: primary,
+              borderColor: colors.background,
             }}
           />
         );
@@ -49,33 +65,30 @@ export default function BottomNavBar({ state, descriptors, navigation }: any) {
     }
   };
 
-
-
   const styles = StyleSheet.create({
     container: {
       position: 'absolute',
-      bottom: 0,
-      left: 0,
-      right: 0,
-      paddingBottom: insets.bottom + 8,
-      paddingTop: 12,
-      paddingHorizontal: 16,
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-    },
-    blurContainer: {
-      borderRadius: 100,
-      overflow: 'hidden',
-    },
-    tabBarContent: {
+      bottom: insets.bottom > 0 ? insets.bottom - 4 : 8,
+      left: SCREEN_HORIZONTAL_PADDING,
+      right: SCREEN_HORIZONTAL_PADDING,
       flexDirection: 'row',
       alignItems: 'center',
       gap: 8,
-      backgroundColor: Platform.OS === 'web' ? colors.inputBackground : 'transparent',
-      borderRadius: 100,
+      zIndex: 100,
+    },
+    tabBarContent: {
+      flex: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: 8,
+      borderRadius: 1000,
       paddingVertical: 4,
       paddingHorizontal: 4,
+      borderWidth: isNative ? 0 : 1,
+      borderColor: colors.border,
+      // Web fallback fill (GlassView handles native)
+      backgroundColor: isNative ? 'transparent' : 'rgba(38, 38, 38, 0.9)',
     },
     tabButton: {
       width: 48,
@@ -84,10 +97,13 @@ export default function BottomNavBar({ state, descriptors, navigation }: any) {
       justifyContent: 'center',
       alignItems: 'center',
     },
+    tabHighlight: {
+      backgroundColor: colors.text,
+    },
     createButton: {
-      width: 56,
-      height: 56,
-      borderRadius: 28,
+      width: 48,
+      height: 48,
+      borderRadius: 24,
       backgroundColor: primary,
       justifyContent: 'center',
       alignItems: 'center',
@@ -95,12 +111,13 @@ export default function BottomNavBar({ state, descriptors, navigation }: any) {
   });
 
   const renderTabBar = () => (
-    <View style={styles.tabBarContent}>
-      {state.routes.filter((route: any) => ['(home)', '(matching)', '(shows)', '(profile)'].includes(route.name)).map((route: any, index: number) => {
+    <GlassView style={styles.tabBarContent} tint={isDark ? 'dark' : 'light'} fill={isNative ? 'rgba(38, 38, 38, 0.55)' : undefined}>
+      {state.routes.filter((route: any) => ['(home)', '(matching)', '(shows)', '(profile)'].includes(route.name)).map((route: any) => {
         const { options } = descriptors[route.key];
-        const isFocused = state.index === index;
+        const isFocused = state.index === state.routes.indexOf(route);
 
         const onPress = () => {
+          haptics.light();
           const event = navigation.emit({
             type: 'tabPress',
             target: route.key,
@@ -112,39 +129,28 @@ export default function BottomNavBar({ state, descriptors, navigation }: any) {
           }
         };
 
+        const isProfile = route.name === '(profile)';
+
         return (
-          <TouchableOpacity
+          <Pressable
             key={route.key}
             accessibilityRole="button"
             accessibilityState={isFocused ? { selected: true } : {}}
             accessibilityLabel={options.tabBarAccessibilityLabel}
             onPress={onPress}
-            style={styles.tabButton}
+            onPressIn={pressIn}
+            onPressOut={pressOut}
+            style={[styles.tabButton, isFocused && !isProfile && styles.tabHighlight]}
           >
             {getIcon(route.name, isFocused)}
-          </TouchableOpacity>
+          </Pressable>
         );
       })}
-    </View>
-  );
 
-  return (
-    <View style={styles.container}>
-      {Platform.OS !== 'web' ? (
-        <BlurView
-          intensity={80}
-          tint={isDark ? 'dark' : 'light'}
-          style={styles.blurContainer}
-        >
-          {renderTabBar()}
-        </BlurView>
-      ) : (
-        renderTabBar()
-      )}
-      
       <TouchableOpacity
         style={styles.createButton}
         onPress={() => {
+          haptics.medium();
           if (pathname.includes('/shows')) {
             router.push('/upload-video');
           } else {
@@ -154,8 +160,10 @@ export default function BottomNavBar({ state, descriptors, navigation }: any) {
         accessibilityRole="button"
         accessibilityLabel={pathname.includes('/shows') ? 'Upload video' : 'Create a post'}
       >
-        <Plus size={28} color={colors.background} />
+        <Plus size={24} color="#FFFFFF" />
       </TouchableOpacity>
-    </View>
+    </GlassView>
   );
+
+  return <View style={styles.container}>{renderTabBar()}</View>;
 }
