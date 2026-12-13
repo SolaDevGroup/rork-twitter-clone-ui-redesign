@@ -30,7 +30,7 @@ export default function CommentsModal() {
     >
       <View style={[styles.header, { borderBottomColor: themeColors.border }]}>
         <TouchableOpacity onPress={() => safeGoBack()}>
-          <Text style={[styles.closeButton, { color: '#D4AF37' }]}>Close</Text>
+          <Text style={[styles.closeButton, { color: themeColors.text }]}>Close</Text>
         </TouchableOpacity>
         <Text style={[styles.headerTitle, { color: themeColors.text }]}>Comments</Text>
         <View style={{ width: 50 }} />
@@ -151,7 +151,7 @@ const styles = StyleSheet.create({
     maxHeight: 100,
   },
   replyButton: {
-    backgroundColor: '#D4AF37',
+    backgroundColor: '#EE1045',
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 1000,

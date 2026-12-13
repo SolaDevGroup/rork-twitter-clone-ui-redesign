@@ -1,4 +1,5 @@
 import '@/utils/reanimated-polyfill';
+import '@/utils/typography';
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Stack, SplashScreen } from "expo-router";
 import React, { useEffect } from "react";

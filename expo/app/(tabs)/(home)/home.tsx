@@ -272,7 +272,7 @@ export default function HomeScreen() {
       left: 0,
       right: 0,
       bottom: 0,
-      backgroundColor: '#8B5CF6',
+      backgroundColor: primary,
     },
     investmentHeader: {
       flexDirection: 'row',
@@ -629,7 +629,8 @@ export default function HomeScreen() {
             <TouchableOpacity onPress={() => setActiveTab('feed')}>
               <Text style={[
                 styles.headerText,
-                activeTab === 'feed' ? styles.headerTextActive : styles.headerTextInactive
+                activeTab === 'feed' ? styles.headerTextActive : styles.headerTextInactive,
+                { fontStyle: 'italic' as const }
               ]}>Feed</Text>
             </TouchableOpacity>
             <TouchableOpacity onPress={() => router.push('/(tabs)/(shorts)/shorts')}>
