@@ -154,7 +154,10 @@ export default function VideoPlayerScreen() {
     
     return () => {
       if (currentVideoRef) {
-        currentVideoRef.unloadAsync();
+        currentVideoRef.unloadAsync().catch((err) => {
+          // The video may have been unmounted before it finished loading; safe to ignore.
+          console.log('Video unload skipped:', err instanceof Error ? err.message : err);
+        });
       }
       if (subscription) {
         subscription.remove();
@@ -515,12 +518,17 @@ export default function VideoPlayerScreen() {
   const handlePlayPause = async () => {
     if (!videoRef.current) return;
 
-    if (isPlaying) {
-      await videoRef.current.pauseAsync();
-    } else {
-      await videoRef.current.playAsync();
+    try {
+      if (isPlaying) {
+        await videoRef.current.pauseAsync();
+      } else {
+        await videoRef.current.playAsync();
+      }
+      setIsPlaying(!isPlaying);
+    } catch (error) {
+      // The video may not be loaded yet; ignore transient playback errors.
+      console.log('Playback toggle skipped:', error instanceof Error ? error.message : error);
     }
-    setIsPlaying(!isPlaying);
   };
 
   const handleLike = () => {
@@ -782,14 +790,14 @@ export default function VideoPlayerScreen() {
                 onChangeText={setCommentText}
                 multiline
               />
-              {commentText.trim() && (
+              {commentText.trim() ? (
                 <TouchableOpacity 
                   style={styles.sendButton}
                   onPress={handleAddComment}
                 >
                   <Send size={20} color={primary} />
                 </TouchableOpacity>
-              )}
+              ) : null}
             </View>
           </View>
 

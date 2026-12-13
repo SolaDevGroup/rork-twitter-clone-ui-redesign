@@ -3,9 +3,9 @@
   "main": "expo-router/entry",
   "version": "1.0.0",
   "scripts": {
-    "start": "bunx rork start -p ap9o6fp8my5w73iie0bz8 --tunnel",
-    "start-web": "bunx rork start -p ap9o6fp8my5w73iie0bz8 --web --tunnel",
-    "start-web-dev": "DEBUG=expo* bunx rork start -p ap9o6fp8my5w73iie0bz8 --web --tunnel",
+    "start": "bunx rork start -p ap9o6fp8my5w73iie0bz8",
+    "start-web": "bunx rork start -p ap9o6fp8my5w73iie0bz8 --web",
+    "start-web-dev": "DEBUG=expo* bunx rork start -p ap9o6fp8my5w73iie0bz8 --web",
     "lint": "expo lint"
   },
   "dependencies": {
@@ -15,6 +15,7 @@
     "@react-native-community/datetimepicker": "8.4.1",
     "@react-navigation/bottom-tabs": "^7.4.8",
     "@react-navigation/native": "^7.1.6",
+    "@rork-ai/toolkit-sdk": "0.4.8",
     "@stardazed/streams-text-encoding": "^1.0.2",
     "@tanstack/react-query": "^5.83.0",
     "@ungap/structured-clone": "^1.3.0",
@@ -39,7 +40,6 @@
     "expo-system-ui": "~5.0.6",
     "expo-web-browser": "^14.2.0",
     "lucide-react-native": "^0.475.0",
-    "nativewind": "^4.1.23",
     "react": "19.0.0",
     "react-dom": "19.0.0",
     "react-native": "0.79.1",
@@ -53,7 +53,6 @@
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
-    "@expo/ngrok": "^4.1.0",
     "@types/react": "~19.0.10",
     "eslint": "^9.31.0",
     "eslint-config-expo": "^9.2.0",

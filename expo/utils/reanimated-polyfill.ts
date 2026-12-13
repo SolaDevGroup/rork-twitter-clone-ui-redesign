@@ -47,14 +47,15 @@ if (Platform.OS === 'web') {
   };
 
   // Mock global reanimated functions
-  if (typeof global !== 'undefined') {
-    (global as any)._WORKLET = false;
-    (global as any)._WORKLET_RUNTIME = false;
-    (global as any).__reanimatedWorkletInit = mockWorklet;
-    (global as any)._frameTimestamp = null;
-    (global as any)._setGlobalConsole = () => {};
-    (global as any)._log = () => {};
-    (global as any)._updateProps = () => {};
+  if (typeof globalThis !== 'undefined') {
+    const g = globalThis as any;
+    g._WORKLET = false;
+    g._WORKLET_RUNTIME = false;
+    g.__reanimatedWorkletInit = mockWorklet;
+    g._frameTimestamp = null;
+    g._setGlobalConsole = () => {};
+    g._log = () => {};
+    g._updateProps = () => {};
   }
 
   // Mock window functions that might be called by reanimated

@@ -473,6 +473,7 @@ export default function HomeScreen() {
         comments: 0,
         reposts: 0,
         bookmarks: 0,
+        views: 0,
         hashtags: [],
       };
       setPosts([newPost, ...posts]);
